@@ -41,10 +41,10 @@ jobs:
 
     steps:
       - name: Disparar deploy do usuarios-service
-        run: curl -fsS -X POST "${{ https://api.render.com/deploy/srv-dc8nblui0phs73d8sgeg?key=KtATLJK3U8E }}"
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_USUARIOS }}"
 
       - name: Disparar deploy do metas-service
-        run: curl -fsS -X POST "${{ https://api.render.com/deploy/srv-dc8nblui0phs73d8sgf0?key=BhG9p7u0UKk }}"
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_METAS }}"
 
       - name: Disparar deploy do habitos-service
-        run: curl -fsS -X POST "${{ https://api.render.com/deploy/srv-dc8nblmi0phs73d8sge0?key=vDSP-NRgJZI }}"
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_HABITOS }}"
