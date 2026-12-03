@@ -1,0 +1,50 @@
+name: CI/CD - Microsserviços
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    name: CI - Build e Testes (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - usuarios-service
+          - metas-service
+          - habitos-service
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Executar testes unitários e empacotamento
+        working-directory: ${{ matrix.service }}
+        run: mvn -B clean package
+
+  deploy-render:
+    name: CD - Deploy no Render.com
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Disparar deploy do usuarios-service
+        run: curl -fsS -X POST "${{ https://api.render.com/deploy/srv-dc8nblui0phs73d8sgeg?key=KtATLJK3U8E }}"
+
+      - name: Disparar deploy do metas-service
+        run: curl -fsS -X POST "${{ https://api.render.com/deploy/srv-dc8nblui0phs73d8sgf0?key=BhG9p7u0UKk }}"
+
+      - name: Disparar deploy do habitos-service
+        run: curl -fsS -X POST "${{ https://api.render.com/deploy/srv-dc8nblmi0phs73d8sge0?key=vDSP-NRgJZI }}"
