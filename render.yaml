@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: saude-usuarios-service
+    runtime: docker
+    rootDir: usuarios-service
+    plan: free
+    autoDeploy: false
+
+  - type: web
+    name: saude-metas-service
+    runtime: docker
+    rootDir: metas-service
+    plan: free
+    autoDeploy: false
+
+  - type: web
+    name: saude-habitos-service
+    runtime: docker
+    rootDir: habitos-service
+    plan: free
+    autoDeploy: false
+    envVars:
+      - key: METAS_SERVICE_URL
+        value: https://saude-metas-service.onrender.com
